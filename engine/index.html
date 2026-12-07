@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: P; src: url(/engine/fonts/Prompt-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: P; src: url(/engine/fonts/Prompt-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: P; src: url(/engine/fonts/Prompt-Bold.ttf); font-weight: 700; }
+  :root { --panel: 13,24,44; --accent: #f3c64e; --soft: #a9c9dc; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: P; color: #fff; }
+  canvas, .full { position: absolute; left: 0; top: 0; }
+  .full { width: 1920px; height: 1080px; pointer-events: none; }
+  #vig { background: radial-gradient(ellipse 78% 74% at 50% 46%, transparent 55%, rgba(3,6,14,.72) 100%), linear-gradient(transparent 72%, rgba(0,0,0,.6)); }
+  #sub { position: absolute; bottom: 66px; left: 80px; right: 80px; text-align: center; font-weight: 600; font-size: 52px; text-shadow: 0 3px 10px #000, 0 0 3px #000; }
+  #mark { position: absolute; right: 52px; top: 40px; font-weight: 600; font-size: 30px; opacity: .6; }
+  .card { position: absolute; left: 72px; background: rgba(var(--panel),.93); border: 2px solid rgba(120,200,220,.3); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .rule { top: 76px; padding: 24px 44px 30px; }
+  .rule .tag { display: inline-block; background: var(--accent); color: #14213a; font-weight: 700; font-size: 28px; padding: 2px 18px; border-radius: 6px; }
+  .rule .a { font-weight: 700; font-size: 58px; margin-top: 12px; }
+  .rule .b { font-weight: 700; font-size: 66px; color: #ffdf8a; }
+  .rule .line { height: 5px; background: var(--accent); }
+  .name { top: 760px; padding: 14px 34px 16px; border-left: 10px solid var(--accent); }
+  .name b { font-size: 48px; display: block; } .name span { font-size: 28px; color: var(--soft); }
+  .intro, .intro .shade, .intro svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .intro .who { position: absolute; top: 300px; white-space: nowrap; text-shadow: 0 6px 24px #000, 0 0 4px #000; }
+  .intro .who b { display: block; font-size: 230px; line-height: 1.3; font-weight: 700; }
+  .intro .who i { display: block; height: 8px; background: var(--accent); }
+  .intro .who span { display: block; font-size: 40px; margin-top: 18px; }
+  .clock { top: 70px; padding: 14px 34px; font-weight: 700; font-size: 64px; color: #8ff0d8; }
+  .clock span { display: block; font-weight: 400; font-size: 26px; color: var(--soft); }
+  .list { top: 76px; padding: 22px 40px 26px; font-size: 38px; }
+  .list b { display: block; color: var(--accent); font-size: 44px; margin-bottom: 8px; }
+  .title { left: 0; right: 0; top: 360px; background: none; border: 0; box-shadow: none; text-align: center; font-weight: 700; font-size: 128px; text-shadow: 0 0 40px #c01b25, 0 6px 14px #000; }
+  .book { left: 610px; top: 190px; width: 700px; padding: 36px 56px 54px; background: repeating-linear-gradient(#f1e8d0 0 76px, #b9c3cf 76px 79px); color: #1d2f6b; border: 0; border-radius: 6px; font-size: 52px; line-height: 79px; font-weight: 400; }
+  .book b { display: block; color: #8e2020; font-size: 40px; }
+  .call { left: auto; right: 100px; top: 300px; width: 340px; padding: 36px 20px 40px; text-align: center; border-radius: 40px; }
+  .call i { display: block; width: 110px; height: 110px; margin: 0 auto 18px; border-radius: 60px; background: #2fae62; }
+  .call b { display: block; font-size: 62px; } .call span { color: var(--soft); font-size: 28px; }
+  .title span { display: block; font-size: 40px; font-weight: 400; margin-top: 10px; text-shadow: 0 3px 8px #000; }
+  /* POV overlays: shot.pov = 'eye' | 'phone' | 'cctv' */
+  .povEye { background: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 38%, rgba(0,0,0,.78) 100%); }
+  .povEye i { position: absolute; left: 0; width: 1920px; background: #000; }
+  .povPhone, .povCctv { font-family: P; font-weight: 600; text-shadow: 0 0 6px #000; }
+  .povPhone .rec { position: absolute; left: 90px; top: 70px; font-size: 44px; color: #fff; }
+  .povPhone .rec b { display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: #e8222c; margin-right: 16px; vertical-align: -2px; }
+  .povPhone .br { position: absolute; width: 70px; height: 70px; border: 0 solid #fff; opacity: .85; }
+  .povPhone .tr { right: 90px; top: 70px; font-size: 34px; color: #fff; }
+  .povCctv { background: repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.22) 3px 4px), rgba(70,150,120,.14); }
+  .povCctv .t1 { position: absolute; left: 70px; top: 56px; font-size: 40px; color: #b8ffe6; }
+  .povCctv .t2 { position: absolute; right: 70px; top: 56px; font-size: 36px; color: #b8ffe6; }
+  .povCctv .fr { position: absolute; inset: 36px; border: 3px solid rgba(184,255,230,.45); }
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="vig" class="full"></div>
+<canvas id="grain" class="full" width="480" height="270" style="width:1920px;height:1080px;opacity:.07;mix-blend-mode:overlay"></canvas>
+<div id="pov" class="full"></div>
+<div id="cards" class="full"></div>
+<div id="mark"></div>
+<div id="sub"></div>
+<script type="module" src="/engine/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{ "dur": 21.5,
+  "fluor": [[0, 15.0]],
+  "events": [
+    {"t": 0.35, "type": "pop"}, {"t": 5.8, "type": "pop"}, {"t": 8.2, "type": "thud"}, {"t": 8.25, "type": "drone", "d": 6.5},
+    {"t": 10.4, "type": "footsteps", "d": 2.7}, {"t": 10.55, "type": "pop"},
+    {"t": 13.5, "type": "riser", "d": 1.6}, {"t": 15.1, "type": "heartbeat", "d": 3.8}, {"t": 19.65, "type": "hit"}
+  ],
+  "music": {"duck": [[8.2, 10.0, 0.35]], "cut": 19.6}
+}

@@ -1,0 +1,17 @@
+import fs from 'fs';
+const base = new URL('../', import.meta.url);
+let s = fs.readFileSync(new URL('episode.js', base), 'utf8').replace("'./cast.js'", `'${new URL('cast.js', base)}'`).replace("'./build/lines.js'", "'./lines_m.mjs'");
+fs.writeFileSync(new URL('build/ep_m.mjs', base), s);
+fs.writeFileSync(new URL('build/lines_m.mjs', base), fs.readFileSync(new URL('build/lines.js', base)));
+fs.writeFileSync(new URL('build/cast.mjs', base), '');
+const ep = (await import('./ep_m.mjs')).default;
+const key = (sh) => `${sh.set}|${sh.cam[0].join(',')}`;
+const seen = {}; let back = 0;
+ep.shots.forEach((sh, i) => { (seen[key(sh)] ||= []).push(i); if (i && key(sh) === key(ep.shots[i - 1])) back++; });
+const sets = new Set(ep.shots.map((s) => s.set));
+const d = ep.shots.map((s) => s.e - s.s);
+console.log('shots', ep.shots.length, 'places/items', sets.size, 'distinct views', Object.keys(seen).length, 'same view back-to-back', back, 'max len', Math.max(...d).toFixed(1), 'min', Math.min(...d).toFixed(1));
+console.log('uses per view:', Object.values(seen).reduce((m, v) => ((m[v.length] = (m[v.length] || 0) + 1), m), {}));
+fs.writeFileSync(new URL('build/mids.txt', base), ep.shots.map((s) => ((s.s + s.e) / 2).toFixed(2)).join(','));
+console.log(Object.entries(seen).filter(([, v]) => v.length > 2).map(([k, v]) => `${k.split('|')[0]} ${k.split('|')[1]} x${v.length} @${v.map((i) => Math.round(ep.shots[i].s))}`).join('\n'));
+console.log('long:', ep.shots.filter((s) => s.e - s.s > 8).map((s) => `${s.set}@${Math.round(s.s)}:${(s.e - s.s).toFixed(1)}`).join(' '));

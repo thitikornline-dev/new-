@@ -1,0 +1,12 @@
+{
+  "name": "story3d-cartoon",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.65.1",
+    "three": "^0.187.0"
+  }
+}

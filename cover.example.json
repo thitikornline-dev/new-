@@ -1,0 +1,22 @@
+{
+  "bg": "build/cover/still_36.5.jpg",
+  "zoom": 1.25,
+  "focus": [756, 393],
+  "focusAt": [700, 282],
+  "bright": 2.05,
+  "litWindow": { "w": 99.2, "h": 123.2 },
+  "patches": [{ "rect": [712, 664, 345, 76], "from": [1100, 690] }],
+  "castFile": "video/episode.js",
+  "cast": "ton",
+  "actor": { "mood": "scared", "at": [400, 560, 3.7], "flip": false },
+  "text": {
+    "side": "right",
+    "x": 900,
+    "tag": "ชื่อซีรีส์ / ชุดเรื่อง",
+    "line1": "บรรทัดแรก สีขาว",
+    "line2": "บรรทัดสอง ใหญ่!",
+    "quote": "“ประโยคเล็กๆ ที่ฟังดูไม่น่ามีอะไร”",
+    "size1": 150, "size2": 185, "y1": 430, "y2": 660, "yq": 790, "dark": 0.72
+  },
+  "out": "video/final/thumbnail.jpg"
+}
